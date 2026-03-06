@@ -1,0 +1,159 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}StyleHub – Home{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'store/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">
+                        Discover the <span class="text-gradient">Latest Trends</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Shop the hottest fashion, electronics, and accessories at unbeatable prices. 
+                        Free shipping on orders over ₹500!
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg px-4">Shop Now</a>
+                        <a href="{% url 'new_arrivals' %}" class="btn btn-outline-secondary btn-lg px-4">New Arrivals</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Icons -->
+    <section class="category-section">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="row g-4">
+                {% for category in categories|slice:":6" %}
+                    <div class="col-md-2 col-6">
+                        <a href="{% url 'product_list_by_category' category.slug %}" class="category-card">
+                            {% if category.image %}
+                                <img src="{{ category.image.url }}" alt="{{ category.name }}" class="category-img">
+                            {% else %}
+                                <div class="category-icon-placeholder">
+                                    <i class="fa-solid fa-tag"></i>
+                                </div>
+                            {% endif %}
+                            <h6 class="category-name">{{ category.name }}</h6>
+                        </a>
+                    </div>
+                {% empty %}
+                    <p>No categories yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="row g-4">
+                {% for product in products %}
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <div class="product-image-wrapper">
+                                <img src="{{ product.image.url }}" loading="lazy" alt="{{ product.name }}" class="product-image">
+                                <div class="product-overlay">
+                                    <button class="quick-view-btn" data-product-id="{{ product.id }}">
+                                        <i class="fa-regular fa-eye"></i> Quick View
+                                    </button>
+                                </div>
+                                {% if product.discount_price %}
+                                    <span class="discount-badge">-{{ product.get_discount_percent }}%</span>
+                                {% endif %}
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-name">{{ product.name|truncatechars:30 }}</h5>
+                                <div class="product-rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <span class="rating-count">(24)</span>
+                                </div>
+                                <div class="product-price">
+                                    {% if product.discount_price %}
+                                        <span class="original-price">₹{{ product.price }}</span>
+                                        <span class="discounted-price">₹{{ product.discount_price }}</span>
+                                    {% else %}
+                                        <span class="regular-price">₹{{ product.price }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="product-actions">
+                                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-add-cart">
+                                        <i class="fa-solid fa-cart-plus"></i> Add
+                                    </a>
+                                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-view">
+                                        View
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>No products available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Banner -->
+    <section class="features-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h5>Free Shipping</h5>
+                    <p class="text-muted">On orders over ₹500</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <h5>Easy Returns</h5>
+                    <p class="text-muted">30-day return policy</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h5>Secure Payments</h5>
+                    <p class="text-muted">100% secure transactions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h3>Stay in the Loop</h3>
+                    <p class="mb-4">Subscribe to get exclusive offers, new arrivals, and style tips straight to your inbox.</p>
+                    <form action="{% url 'newsletter' %}" method="post" class="newsletter-form">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

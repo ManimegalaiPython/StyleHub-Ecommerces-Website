@@ -1,0 +1,59 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<div style="text-align:center; margin-top:50px;">
+
+<h2>Complete Your Payment</h2>
+
+<p><strong>Order ID:</strong> {{ order.id }}</p>
+<p><strong>Total Amount:</strong> ₹{{ order.cart.get_total_cost }}</p>
+
+<button id="rzp-button">Pay with Razorpay</button>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ payment_order.amount }}",
+    "currency": "INR",
+    "name": "My E-Commerce Store",
+    "description": "Order Payment",
+    "order_id": "{{ payment_order.razorpay_order_id }}",
+
+    "handler": function (response){
+
+        fetch("{% url 'razorpay_payment_verify' order.id %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: JSON.stringify(response)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.status === "success"){
+                window.location.href = "{% url 'payment_success' order.id %}";
+            } else {
+                alert("Payment verification failed");
+            }
+        });
+
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}All Categories{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* (Keep all previous CSS from the stylish version, then add the size badges) */
+    .categories-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    .categories-hero h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+    .categories-hero p {
+        color: #64748b;
+        font-size: 1.2rem;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem 4rem;
+    }
+
+    .category-card {
+        position: relative;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+        aspect-ratio: 4 / 5;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+    }
+    .category-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 25px 40px rgba(37,99,235,0.3);
+    }
+
+    .category-image {
+        width: 100%;
+        height: 60%;
+        overflow: hidden;
+    }
+    .category-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+    }
+    .category-card:hover .category-image img {
+        transform: scale(1.1);
+    }
+
+    .category-info {
+        background: white;
+        padding: 1.5rem;
+        height: 40%;
+        display: flex;
+        flex-direction: column;
+    }
+    .category-info h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #1e293b;
+    }
+    .product-count {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    .sizes-available {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .size-badge {
+        background: #e2e8f0;
+        color: #1e293b;
+        padding: 0.3rem 0.8rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+    .size-badge:hover {
+        background: #2563eb;
+        color: white;
+    }
+    .btn-view {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        align-self: flex-start;
+        text-decoration: none;
+        transition: background 0.3s;
+        margin-top: auto;
+    }
+    .btn-view:hover {
+        background: #1d4ed8;
+    }
+
+    /* Empty state */
+    .no-categories {
+        text-align: center;
+        grid-column: 1 / -1;
+        padding: 4rem;
+        background: #f8fafc;
+        border-radius: 40px;
+        color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+        .categories-hero h1 {
+            font-size: 2rem;
+        }
+        .categories-grid {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .category-info h3 {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="categories-hero">
+    <h1>Shop by Category</h1>
+    <p>Discover our curated collections</p>
+</div>
+
+<div class="categories-grid">
+    {% for category in categories %}
+        <div class="category-card">
+            <div class="category-image">
+                {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" loading="lazy">
+                {% else %}
+                    <img src="{% static 'store/images/category-placeholder.jpg' %}" alt="{{ category.name }}" loading="lazy">
+                {% endif %}
+            </div>
+            <div class="category-info">
+                <h3>{{ category.name }}</h3>
+                <span class="product-count">{{ category.products.count }} product{{ category.products.count|pluralize }}</span>
+                
+                {% if category.available_sizes %}
+                <div class="sizes-available">
+                    <small>Sizes:</small>
+                    {% for size in category.available_sizes %}
+                        <span class="size-badge">{{ size }}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                    <div class="sizes-available">
+                        <small>No size options</small>
+                    </div>
+                {% endif %}
+                
+                <a href="{% url 'product_list_by_category' category.slug %}" class="btn-view">Explore →</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="no-categories">
+            <h3>No categories available</h3>
+            <p>Check back soon for new collections!</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

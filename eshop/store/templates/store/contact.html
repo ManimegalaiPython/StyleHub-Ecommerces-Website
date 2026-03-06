@@ -1,0 +1,40 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Contact Us - E-Shop{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-6 mx-auto">
+            <h1 class="mb-4">Contact Us</h1>
+            <p class="lead">We’d love to hear from you. Fill out the form below or use our contact details.</p>
+            <hr>
+
+            <!-- Contact Form (non‑functional for now) -->
+            <form method="post" action="#">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+
+            <hr class="my-4">
+
+            <h5>Other ways to reach us</h5>
+            <ul class="list-unstyled">
+                <li><i class="fa-regular fa-envelope me-2"></i> support@eshop.com</li>
+                <li><i class="fa-regular fa-phone me-2"></i> +1 (123) 456-7890</li>
+                <li><i class="fa-regular fa-building me-2"></i> 123 Main Street, City, Country</li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}

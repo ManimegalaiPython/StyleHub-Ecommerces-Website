@@ -1,0 +1,66 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<style>
+.success-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+}
+
+.success-box{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    width:400px;
+}
+
+.success-icon{
+    font-size:60px;
+    color:green;
+}
+
+.success-box h2{
+    margin-top:10px;
+    color:#333;
+}
+
+.success-box p{
+    color:#666;
+    margin:15px 0;
+}
+
+.home-btn{
+    display:inline-block;
+    padding:10px 20px;
+    background:#28a745;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#218838;
+}
+</style>
+
+<div class="success-container">
+    <div class="success-box">
+
+        <div class="success-icon">✔</div>
+
+        <h2>Payment Successful 🎉</h2>
+        <p>Your order has been placed successfully.</p>
+
+        <a href="/" class="home-btn">Go to Home</a>
+
+    </div>
+</div>
+
+{% endblock %}
